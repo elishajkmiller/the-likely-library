@@ -42,3 +42,15 @@ from = "SmolLM2-135M-F32"
 type = "Q8_0"
 publish = true
 sha256 = "025c4d364533a98855ad06afecc834155e1f28059f165d3a38f1d69452370bf5"
+
+# The self-test's golden values (tools/edition.py cut, on the build below): the address find
+# gives the app's sample (app/src/selftest.json), and the fingerprint of decoding it.
+[selftest]
+address = "1fgp9cql65rv0c9mnr1s03chvj8s"
+fingerprint = "3fa765d3"
+
+# The golden engine build (tools/edition.py cut): likely-wasm's .wasm and its glue, named by
+# the .wasm's SHA-256, and the commit it was built from.
+[engine]
+sha256 = "765e2fed8fadaf857ebb7ab8854e19576dae81e008414d66b8367ef52360ef70"
+commit = "3e697c11e1f9c13bcede1a5d0b877b71540e5575-static-site"
