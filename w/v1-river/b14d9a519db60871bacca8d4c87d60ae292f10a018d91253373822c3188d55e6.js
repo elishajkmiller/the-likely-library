@@ -1,6 +1,78 @@
 /* @ts-self-types="./likely_wasm.d.ts" */
 
 /**
+ * The frequency table after any run of tokens (the river's).
+ */
+export class Atlas {
+    static __wrap(ptr) {
+        const obj = Object.create(Atlas.prototype);
+        obj.__wbg_ptr = ptr;
+        AtlasFinalization.register(obj, obj.__wbg_ptr, obj);
+        return obj;
+    }
+    __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        AtlasFinalization.unregister(this);
+        return ptr;
+    }
+    free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_atlas_free(ptr, 0);
+    }
+    /**
+     * A token's bytes; none for end-of-text.
+     * @param {number} id
+     * @returns {Uint8Array}
+     */
+    bytes(id) {
+        const ret = wasm.atlas_bytes(this.__wbg_ptr, id);
+        var v1 = getArrayU8FromWasm0(ret[0], ret[1]).slice();
+        wasm.__wbindgen_free(ret[0], ret[1] * 1, 1);
+        return v1;
+    }
+    /**
+     * The standard tokenization of `text`, as find's; bytes no token has are left out.
+     * @param {string} text
+     * @returns {Uint32Array}
+     */
+    path(text) {
+        const ptr0 = passStringToWasm0(text, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.atlas_path(this.__wbg_ptr, ptr0, len0);
+        var v2 = getArrayU32FromWasm0(ret[0], ret[1]).slice();
+        wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);
+        return v2;
+    }
+    /**
+     * The table for the token after `path`, in token-id order; `undefined` at the cap or for a
+     * token the model doesn't have.
+     * @param {Uint32Array | number[]} path
+     * @returns {Uint32Array | undefined}
+     */
+    table(path) {
+        const ptr0 = passArray32ToWasm0(path, wasm.__wbindgen_malloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.atlas_table(this.__wbg_ptr, ptr0, len0);
+        let v2;
+        if (ret[0] !== 0) {
+            v2 = getArrayU32FromWasm0(ret[0], ret[1]).slice();
+            wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);
+        }
+        return v2;
+    }
+    /**
+     * The number of tokens in the vocabulary.
+     * @returns {number}
+     */
+    tokens() {
+        const ret = wasm.atlas_tokens(this.__wbg_ptr);
+        return ret >>> 0;
+    }
+}
+if (Symbol.dispose) Atlas.prototype[Symbol.dispose] = Atlas.prototype.free;
+
+/**
  * The edition's token cap: a document ends at end-of-text or after this many tokens.
  * @returns {number}
  */
@@ -321,6 +393,18 @@ export class Model {
         wasm.__wbg_model_free(ptr, 0);
     }
     /**
+     * An atlas for paths of fewer than `cap` tokens, as `decoder`.
+     * @param {number} cap
+     * @returns {Atlas}
+     */
+    atlas(cap) {
+        const ret = wasm.model_atlas(this.__wbg_ptr, cap);
+        if (ret[2]) {
+            throw takeFromExternrefTable0(ret[1]);
+        }
+        return Atlas.__wrap(ret[0]);
+    }
+    /**
      * A decoder for documents of at most `cap` tokens, with its own KV cache (allocated here,
      * once). Throws `Cap` unless 1 ≤ `cap` ≤ the model's context, `Memory` if the cache can't be
      * allocated.
@@ -454,6 +538,9 @@ function __wbg_get_imports() {
 }
 
 const __wbindgen_enum_End = ["eot", "cap"];
+const AtlasFinalization = (typeof FinalizationRegistry === 'undefined')
+    ? { register: () => {}, unregister: () => {} }
+    : new FinalizationRegistry(ptr => wasm.__wbg_atlas_free(ptr, 1));
 const DecoderFinalization = (typeof FinalizationRegistry === 'undefined')
     ? { register: () => {}, unregister: () => {} }
     : new FinalizationRegistry(ptr => wasm.__wbg_decoder_free(ptr, 1));
@@ -473,6 +560,11 @@ const TokenFinalization = (typeof FinalizationRegistry === 'undefined')
     ? { register: () => {}, unregister: () => {} }
     : new FinalizationRegistry(ptr => wasm.__wbg_token_free(ptr, 1));
 
+function getArrayU32FromWasm0(ptr, len) {
+    ptr = ptr >>> 0;
+    return getUint32ArrayMemory0().subarray(ptr / 4, ptr / 4 + len);
+}
+
 function getArrayU8FromWasm0(ptr, len) {
     ptr = ptr >>> 0;
     return getUint8ArrayMemory0().subarray(ptr / 1, ptr / 1 + len);
@@ -483,12 +575,27 @@ function getStringFromWasm0(ptr, len) {
     return decodeText(getUint8ArrayMemory0().subarray(ptr, ptr + len));
 }
 
+let cachedUint32ArrayMemory0 = null;
+function getUint32ArrayMemory0() {
+    if (cachedUint32ArrayMemory0 === null || cachedUint32ArrayMemory0.byteLength === 0) {
+        cachedUint32ArrayMemory0 = new Uint32Array(wasm.memory.buffer);
+    }
+    return cachedUint32ArrayMemory0;
+}
+
 let cachedUint8ArrayMemory0 = null;
 function getUint8ArrayMemory0() {
     if (cachedUint8ArrayMemory0 === null || cachedUint8ArrayMemory0.byteLength === 0) {
         cachedUint8ArrayMemory0 = new Uint8Array(wasm.memory.buffer);
     }
     return cachedUint8ArrayMemory0;
+}
+
+function passArray32ToWasm0(arg, malloc) {
+    const ptr = malloc(arg.length * 4, 4) >>> 0;
+    getUint32ArrayMemory0().set(arg, ptr / 4);
+    WASM_VECTOR_LEN = arg.length;
+    return ptr;
 }
 
 function passArray8ToWasm0(arg, malloc) {
@@ -575,6 +682,7 @@ function __wbg_finalize_init(instance, module) {
     wasmInstance = instance;
     wasm = instance.exports;
     wasmModule = module;
+    cachedUint32ArrayMemory0 = null;
     cachedUint8ArrayMemory0 = null;
     wasm.__wbindgen_start();
     return wasm;

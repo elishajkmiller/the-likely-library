@@ -1,107 +1,49 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>The Likely Library</title>
-<!-- The settings on the root (src/crt.css), the screen's parts by state (src/app.ts), drawn by
-     src/view.ts. -->
-<script type="module" crossorigin src="/assets/index-CdIdzeMt.js"></script>
-<link rel="stylesheet" crossorigin href="/assets/index-CMugx5Nq.css">
-
-<body class="crt crt-boot" data-phos="amber" data-font="vt" data-fx="glow scan curve surprisal">
-<!-- The reader's settings, kept by src/options.ts, before the first paint: a saved phosphor doesn't
-     flash amber. That checks them; this only puts them in place. -->
-<script>
-  try {
-    const kept = JSON.parse(localStorage.getItem("likely-settings"));
-    for (const key of ["phos", "font", "fx"]) if (typeof kept?.[key] === "string") document.body.dataset[key] = kept[key];
-  } catch {}
-</script>
-<div class="crt-page">
-<div class="crt-monitor"><div class="crt-screen"><div class="crt-tty">
-<!-- The boot screen: whitespace is the layout. -->
-<div class="crt-boot-screen" id="boot"><span class="inv">THE LIKELY LIBRARY</span>  <span class="dim">EDITION</span> <span id="edition"></span>
-
-<span class="dim">MODEL     </span><span id="model"></span>
-<span class="dim">WEIGHTS   </span><span id="gguf"></span>
-<span class="dim">ENGINE    </span><span id="engine"></span>
-
-<span id="loading"><span class="dim">FETCHING WEIGHTS</span>
-<span class="crt-meter only-d" id="meter"></span><span class="crt-meter only-m" id="meter-m"></span>  <span id="bytes"></span>
-
-<span class="dim">Downloaded once, then kept by the browser.</span>
-</span><span id="error" hidden><span class="dim" id="step"></span>  <span class="inv">FAILED</span>
-
-<span id="headline"></span>
-
-<span class="dim" id="failure"></span>
-
-<span id="advice"></span>
-
-<button class="crt-key" id="retry"><span class="inv">ENTER</span> RETRY</button>
-</span><span class="crt-cur"></span></div>
-<div class="crt-hdr">
-  <span class="inv">THE LIKELY LIBRARY</span>
-  <span class="dim only-d">EDITION <span id="hdr-edition"></span></span>
-  <span class="dim only-d" id="clock"></span>
-  <!-- Phones: options, where F5 opens them on desktop. -->
-  <button class="crt-menu" id="menu" aria-label="OPTIONS">≡</button>
-</div>
-<!-- Password managers skip the boxes: 1Password, LastPass, Bitwarden, Dashlane. The `0.` is kept:
-     an address is a point in [0, 1). -->
-<label class="crt-box multi" id="address-box"><span class="ttl">ADDRESS</span><span class="dim pre">0.</span>
-  <textarea id="address" rows="1" spellcheck="false" autocomplete="off" data-1p-ignore data-lpignore="true" data-bwignore data-form-type="other" placeholder="type or paste an address, or press F3"></textarea><span class="crt-sb" id="address-sb"></span></label>
-<label class="crt-box multi on" id="find-box" hidden><span class="ttl">FIND A TEXT</span><span class="dim pre">&gt;</span>
-  <textarea id="find-text" class="prose" rows="1" spellcheck="false" autocomplete="off" data-1p-ignore data-lpignore="true" data-bwignore data-form-type="other" placeholder="type any text, ENTER to find its address"></textarea><span class="crt-sb" id="find-text-sb"></span></label>
-<div class="crt-doc"><div class="crt-scroll" id="doc"><div class="measure" id="home" hidden><span id="warning"></span><span class="dim">EVERY TEXT HAS AN ADDRESS.
-THE LIKELIER THE TEXT, THE SHORTER ITS ADDRESS.</span>
-
-<span class="only-d"><span class="inv">F3</span> opens a random address. Most of them hold text that reads almost like
-something a person wrote.
-<span class="inv">F2</span> opens the address in the box above.
-<span class="inv">F4</span> finds the address of a text you type.
-<span class="inv">F1</span> tells you more.</span><span class="only-m">RANDOM opens a random address.
-OPEN opens the address in the box above.
-FIND finds the address of a text you type.</span>
-
-<span class="dim">Documents run to <span id="cap"></span> tokens.</span></div><div class="measure" id="reader" hidden><span id="text"></span><span id="ending"></span></div><div class="measure" id="finder" hidden></div></div><div class="crt-sb" id="doc-sb"></div></div>
-<div class="crt-stat" id="status" role="status"></div>
-<div class="crt-keys" id="keys"></div>
-<div class="crt-touch" id="touch"></div>
-<!-- Over the screen, below the address; options and help last, so they're over the self-test's panel. -->
-<div class="crt-panel crt-alert" id="failed" role="alertdialog" aria-labelledby="failed-title" hidden><span class="ttl" id="failed-title">ERROR</span><span id="failed-action"></span>
-<span class="dim">DETAIL  </span><span id="failed-code"></span>
-
-<button class="crt-key" id="failed-retry"><span class="only-d"><span class="inv">ENTER</span> </span><span class="only-m inv">RETRY</span><span class="only-d">RETRY</span></button><span id="failed-restart" hidden><span class="dim">RESTARTING </span><span class="crt-meter only-d" id="failed-meter"></span><span class="crt-meter only-m" id="failed-meter-m"></span></span></div>
-<div class="crt-panel" id="selftest" hidden><span class="ttl">SELF-TEST</span>  <span class="dim"><span class="only-d">ESC BACK TO OPTIONS</span><span class="only-m">TAP TO GO BACK</span></span>
-<span id="selftest-body"></span></div>
-<div class="crt-panel" id="help" hidden><span class="ttl">HELP</span>  <span class="dim"><span class="only-d">ESC CLOSES</span><span class="only-m">TAP TO CLOSE</span></span>
-Every possible text is somewhere in this library. Its address is
-the text compressed by a language model: likely text compresses
-well, so it has a short address; noise has a very long one.
-
-<span class="k"><span class="only-d"><span class="inv">F2</span> </span>OPEN</span>open the address in the box
-<span class="k"><span class="only-d"><span class="inv">F3</span> </span>RANDOM</span>open a random address
-<span class="k"><span class="only-d"><span class="inv">F4</span> </span>FIND</span>find the address of a text
-<span class="k"><span class="only-d"><span class="inv">F5</span> OPTIONS</span><span class="only-m">≡</span></span>colours, effects, self-test
-<span class="k"><span class="only-d"><span class="inv">←</span> <span class="inv">→</span></span><span class="only-m">◀ ▶</span></span>turn the page
-<span class="k"><span class="only-d"><span class="inv">ESC</span></span><span class="only-m">STOP</span></span>stop retrieving<span class="only-d"> / close this</span><span class="if-shading">
-
-<span class="dim">The brighter a word, the less likely it was.</span></span></div>
-<!-- Its rows are src/options.ts's, drawn by src/view.ts. -->
-<div class="crt-panel" id="options" hidden><span class="ttl">OPTIONS</span>  <span class="dim"><span class="only-d">ESC CLOSES</span><span class="only-m">TAP ≡ TO CLOSE</span></span>
-<div class="crt-opts" id="opts"></div>
-<span class="dim only-d crt-opts-hint"><span class="inv">↑</span> <span class="inv">↓</span> CHOOSE   <span class="inv">←</span> <span class="inv">→</span> CHANGE   <span class="inv">ENTER</span> TOGGLE</span><span class="dim only-m">
-Unofficial copy
-© 2026 Attila Simon · MIT/Apache-2.0
-<a href="https://github.com/sati290/the-likely-library">github.com/sati290/the-likely-library</a></span></div>
-</div></div>
-<!-- Under the monitor, in the room; on phones, in options instead. -->
-<footer class="crt-about">
-  <span>Unofficial copy</span><span>·</span>
-  <span>© 2026 Attila Simon</span><span>·</span>
-  <a href="https://github.com/sati290/the-likely-library">github.com/sati290/the-likely-library</a><span>·</span>
-  <span>MIT / Apache-2.0</span>
+<meta name="description" content="A text editor for the library of every possible text. It shows where your words could go next, and the address of what you wrote.">
+  <script type="module" crossorigin src="/assets/river-WXAVcnSq.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/river-DkKImY_9.css">
+</head>
+<body>
+<header><h1>the likely library</h1></header>
+<main>
+  <section id="file" aria-label="Your file">
+    <div class="bar"><span id="name">untitled.md</span></div>
+    <div id="paper">
+      <div id="under" aria-hidden="true"></div>
+      <textarea id="text" aria-label="Your text" aria-describedby="next" placeholder="Write something" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+    </div>
+  </section>
+  <section id="path" aria-label="Your path">
+    <div class="bar"><span>path</span><span id="count"></span><button id="live" hidden>go live</button></div>
+    <p id="open-to-all">Live: everyone here sees what you write.</p>
+    <div id="people"></div>
+    <canvas id="river" aria-hidden="true"></canvas>
+    <p id="next"></p>
+  </section>
+</main>
+<footer>
+  <p id="say" role="status"></p>
+  <p id="wait" class="loading">Loading the model</p>
+  <p id="where" class="loaded"><span id="label">address</span> <span id="address"></span></p>
+  <p id="credit">unofficial, engine by <a href="https://github.com/sati290/the-likely-library">Attila Simon</a></p>
+  <nav aria-label="Controls"><button id="drift" class="loaded">drift</button><button id="clear" class="loaded">clear</button><button id="share" class="loaded">copy link</button><button id="save" class="loaded" aria-label="Save as a Markdown file"><span>save </span>.md</button><button id="pdf" class="loaded" aria-label="Save as a PDF file"><span>save </span>.pdf</button><button id="about-open">about</button><button id="hide" aria-label="Hide the controls">hide</button></nav>
+  <div id="bar" class="loading"></div>
 </footer>
-</div>
-</div>
+<div id="page"></div>
+<dialog id="about" aria-labelledby="about-title">
+  <h2 id="about-title">Every text is already in here</h2>
+  <p>This library holds every text there could be, and each one has an address. Write something and its address is at the bottom. The likelier the text, the shorter the address.</p>
+  <p>On the right is the path your words take, and under it the words that could come next. The thicker the line, the likelier the word. Click one to write everything up to it, or a word you've taken to go back there.</p>
+  <p>Drift writes by itself, picking words by chance. At the end of your text, the right arrow takes the likeliest word. Alt with up or down picks another. Escape hides everything but the text.</p>
+  <p id="about-live" hidden>Everyone here can be live together: where the page says so, everyone is in the same river. Each person who goes down a way makes it wider, and ways nobody uses close again over days. Everyone here sees what you write, until you press write alone.</p>
+  <p>A small language model on your own device works out the chances. What you write stays there<span id="about-alone" hidden> when you write alone</span>. Some of what it suggests will be strange, wrong or unpleasant.</p>
+  <p>The idea, engine and addresses are from <a href="https://github.com/sati290/the-likely-library">The Likely Library</a>, © 2026 Attila Simon, under the MIT and Apache 2.0 licenses. This is an unofficial version. The model is SmolLM2 by Hugging Face. <a href="THIRD_PARTY_NOTICES.txt">Notices</a></p>
+  <form method="dialog"><button>close</button></form>
+</dialog>
+</body>
+</html>
