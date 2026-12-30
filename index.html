@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>The Likely Library</title>
 <meta name="description" content="A text editor for the library of every possible text. It shows where your words could go next, and the address of what you wrote.">
-  <script type="module" crossorigin src="/assets/river-WXAVcnSq.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/river-DkKImY_9.css">
+  <script type="module" crossorigin src="/assets/river-BVrqgJhW.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/river-CRN4Eiwt.css">
 </head>
 <body>
 <header><h1>the likely library</h1></header>
 <main>
   <section id="file" aria-label="Your file">
-    <div class="bar"><span id="name">untitled.md</span></div>
+    <div class="bar"><span id="name">untitled.md</span><span class="gap"></span><select id="files" aria-label="Your other files" hidden></select><button id="new">new</button></div>
     <div id="paper">
       <div id="under" aria-hidden="true"></div>
       <textarea id="text" aria-label="Your text" aria-describedby="next" placeholder="Write something" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
@@ -37,10 +37,11 @@
 <div id="page"></div>
 <dialog id="about" aria-labelledby="about-title">
   <h2 id="about-title">Every text is already in here</h2>
-  <p>This library holds every text there could be, and each one has an address. Write something and its address is at the bottom. The likelier the text, the shorter the address.</p>
+  <p>This library holds every text there could be, and each one has an address. Write something and its address is at the bottom. A long file is split into pages of about 250 words, each with an address of its own. The likelier the text, the shorter the address.</p>
   <p>On the right is the path your words take, and under it the words that could come next. The thicker the line, the likelier the word. Click one to write everything up to it, or a word you've taken to go back there.</p>
   <p>Drift writes by itself, picking words by chance. At the end of your text, the right arrow takes the likeliest word. Alt with up or down picks another. Escape hides everything but the text.</p>
   <p id="about-live" hidden>Everyone here can be live together: where the page says so, everyone is in the same river. Each person who goes down a way makes it wider, and ways nobody uses close again over days. Everyone here sees what you write, until you press write alone.</p>
+  <p>Your files are kept in this browser only, so save the ones that matter. The model knows the page you're on, not the ones before it.</p>
   <p>A small language model on your own device works out the chances. What you write stays there<span id="about-alone" hidden> when you write alone</span>. Some of what it suggests will be strange, wrong or unpleasant.</p>
   <p>The idea, engine and addresses are from <a href="https://github.com/sati290/the-likely-library">The Likely Library</a>, © 2026 Attila Simon, under the MIT and Apache 2.0 licenses. This is an unofficial version. The model is SmolLM2 by Hugging Face. <a href="THIRD_PARTY_NOTICES.txt">Notices</a></p>
   <form method="dialog"><button>close</button></form>
