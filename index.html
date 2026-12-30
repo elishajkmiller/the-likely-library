@@ -5,42 +5,43 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>The Likely Library</title>
 <meta name="description" content="A text editor for the library of every possible text. It shows where your words could go next, and the address of what you wrote.">
-  <script type="module" crossorigin src="/assets/river-7bHdBNGF.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/river-B7s0nZGL.css">
+  <script type="module" crossorigin src="/assets/river-Q6buN9F0.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/river-DNvScqV2.css">
 </head>
 <body>
-<header><h1>the likely library</h1></header>
-<main>
-  <section id="file" aria-label="Your file">
-    <div class="bar"><span id="name">untitled.md</span><span class="gap"></span><button id="suggest" title="Put this file on this shelf" hidden></button><select id="shelf" aria-label="This file's shelf"></select><select id="files" aria-label="Your other files" hidden></select><button id="new">new</button></div>
-    <div id="paper">
-      <div id="under" aria-hidden="true"></div>
-      <textarea id="text" aria-label="Your text" aria-describedby="next" placeholder="Write something" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
-    </div>
-  </section>
+<header>
+  <h1><span>the likely library</span></h1>
   <section id="path" aria-label="Your path">
-    <div class="bar"><span>path</span><span id="count"></span><button id="live" hidden>go live</button></div>
-    <p id="open-to-all">Live: everyone here sees what you write.</p>
-    <div id="people"></div>
     <div id="shelves" role="group" aria-label="Start on a shelf"></div>
     <canvas id="river" aria-hidden="true"></canvas>
     <p id="next"></p>
   </section>
+</header>
+<main id="file" aria-label="Your file">
+  <div class="bar"><span id="name">untitled.md</span><span class="gap"></span><div id="views" role="group" aria-label="View"><button data-to="edit" aria-pressed="true">edit</button><button data-to="markdown" aria-pressed="false">markdown</button><button data-to="pdf" aria-pressed="false">pdf</button><button data-to="epub" aria-pressed="false">epub</button></div><div id="tools"><button id="suggest" title="Put this file on this shelf" hidden></button><select id="shelf" aria-label="This file's shelf"></select><select id="files" aria-label="Your other files" hidden></select><button id="open" title="Open a Markdown, text, PDF or EPUB file. You can also drop one on the page.">open</button><input id="pick" type="file" accept=".md,.markdown,.txt,.pdf,.epub" multiple hidden><button id="new">new</button></div></div>
+  <div id="together"><p id="open-to-all">Live: everyone sees what you write</p><span id="count"></span><div id="people"></div><button id="live" hidden>go live</button></div>
+  <div id="paper">
+    <div id="under" aria-hidden="true"></div>
+    <textarea id="text" aria-label="Your text" aria-describedby="next" placeholder="Write something" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+    <div id="view" role="region" aria-label="Preview" tabindex="0" hidden></div>
+  </div>
 </main>
 <footer>
   <p id="say" role="status"></p>
   <p id="wait" class="loading">Loading the model</p>
   <button id="where" class="loaded" title="Copy the link"><span id="label">address</span> <span id="address"></span></button>
   <p id="credit">engine by <a href="https://github.com/sati290/the-likely-library">Attila Simon</a></p>
-  <nav aria-label="Controls"><button id="drift" class="loaded">drift</button><button id="clear" class="loaded">clear</button><button id="share" class="loaded">copy link</button><button id="save" class="loaded" aria-label="Save as a Markdown file"><span>save </span>.md</button><button id="pdf" class="loaded" aria-label="Save as a PDF file"><span>save </span>.pdf</button><button id="about-open">about</button><button id="hide" aria-label="Hide the controls">hide</button></nav>
+  <nav aria-label="Controls"><button id="drift" class="loaded">drift</button><button id="clear" class="loaded">clear</button><button id="share" class="loaded">copy link</button><button id="save" class="loaded" aria-label="Save as a Markdown file"><span>save </span>.md</button><button id="pdf" class="loaded" aria-label="Save as a PDF file"><span>save </span>.pdf</button><button id="epub" class="loaded" aria-label="Save as an EPUB book"><span>save </span>.epub</button><button id="about-open">about</button><button id="hide" aria-label="Hide the controls">hide</button></nav>
   <div id="bar"></div>
 </footer>
 <div id="page"></div>
 <dialog id="about" aria-labelledby="about-title">
   <h2 id="about-title">Every text is already in here</h2>
   <p>This library holds every text there could be, and each one has an address. Write something and its address is at the bottom. A long file is split into pages of about 250 words, each with an address of its own. The likelier the text, the shorter the address.</p>
-  <p>On the right is the path your words take, and under it the words that could come next. The thicker the line, the likelier the word. Click one to write everything up to it, or a word you've taken to go back there.</p>
+  <p>Along the top is the path your words take, and at its end the words that could come next. The thicker the line, the likelier the word. Click one to write everything up to it, or a word you've taken to go back there.</p>
   <p>A file can go on a shelf, like Math or Stories. Its first line says which, and all its pages are then near the others on that shelf. For a file without one, the model reads a few pieces and suggests one, which is often right but not always.</p>
+  <p>Open reads Markdown, text, PDF and EPUB files, on your own device. Dropping one on the page works too. A PDF only has lines, so its paragraphs are a good guess, and pictures are left out.</p>
+  <p>Markdown, pdf and epub show your file as it will look. To link to another page of the library, write [some words](#0ondp8k.5) with that page's address, and click it in the markdown view.</p>
   <p>Drift writes by itself, picking by chance among the likelier words. At the end of your text, the right arrow takes the likeliest word. Alt with up or down picks another. Escape hides everything but the text.</p>
   <p id="about-live" hidden>Everyone here can be live together: where the page says so, everyone is in the same river. Each person who goes down a way makes it wider, and ways nobody uses close again over days. Everyone here sees what you write, until you press write alone.</p>
   <p>Your files are kept in this browser only, so save the ones that matter. The model knows the page you're on, not the ones before it.</p>

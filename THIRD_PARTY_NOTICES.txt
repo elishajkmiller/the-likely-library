@@ -31,6 +31,14 @@ IBM Plex Mono, by IBM Corp.
   License: SIL Open Font License 1.1 (Reserved Font Name "Plex")
 
 
+PDF reader
+----------
+
+pdf.js, by Mozilla and individual contributors (https://github.com/mozilla/pdf.js)
+  License: Apache License 2.0 (LICENSE-APACHE)
+  In the river only, loaded when a PDF is opened.
+
+
 Engine code
 -----------
 
