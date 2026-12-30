@@ -3,6 +3,11 @@
 // Cache API (./cache.ts).
 import { cached } from "./cache";
 import { loadEngine } from "./load";
+import { joined } from "./parts";
 import { serve, type Port } from "./serve";
 
-serve(self as unknown as Port, { engine: loadEngine, ...cached((path) => fetch(path)) });
+/** Set only by tools/static_site.py: how many pieces the GGUF is in, and its size. */
+const { VITE_GGUF_PARTS: parts, VITE_GGUF_SIZE: size } = import.meta.env;
+const get = (path: string) => fetch(path);
+
+serve(self as unknown as Port, { engine: loadEngine, ...cached(parts ? joined(get, Number(parts), Number(size)) : get) });

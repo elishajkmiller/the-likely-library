@@ -52,6 +52,14 @@ python tools/edition.py local dev                   # the dev GGUF into the app'
 `app/.env.deploy`. Needs what `weights.py` and `engine.py` need, Node, and R2's keys as for
 [upload](#r2-weightspy-upload-and-download). A rerun is safe.
 
+## `static_site.py`: the site as plain files
+
+For a host with no Worker or R2, from an edition already cut (`--local-only` is enough):
+
+```sh
+python tools/static_site.py v1-static ../site --domain likelylibrary.org
+```
+
 ## `measure.py`: comparing the candidates (Phase 0.5)
 
 ```sh
