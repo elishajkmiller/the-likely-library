@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>The Likely Library</title>
 <meta name="description" content="A text editor for the library of every possible text. It shows where your words could go next, and the address of what you wrote.">
-  <script type="module" crossorigin src="/assets/river-C0_pRz82.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/river-BsELWXyN.css">
+  <script type="module" crossorigin src="/assets/river-DHxdF2H9.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/river-BihJT7IG.css">
 </head>
 <body>
 <header>
@@ -18,7 +18,15 @@
   </section>
 </header>
 <main id="file" aria-label="Your file">
-  <div class="bar"><span id="name">untitled.md</span><span class="gap"></span><div id="views" role="group" aria-label="View"><button data-to="edit" aria-pressed="true">edit</button><button data-to="markdown" aria-pressed="false">markdown</button><button data-to="pdf" aria-pressed="false">pdf</button><button data-to="epub" aria-pressed="false">epub</button></div><div id="tools"><select id="shelf" aria-label="This file's shelf"></select><select id="files" aria-label="Your other files" hidden></select><button id="open" title="Open a Markdown, text, PDF or EPUB file. You can also drop one on the page.">open</button><input id="pick" type="file" accept=".md,.markdown,.txt,.pdf,.epub" multiple hidden><button id="new">new</button></div></div>
+  <div class="bar"><button id="name" popovertarget="menu" title="Your files">untitled.md</button><span class="gap"></span><button id="read" title="See it as it's meant to look">read</button></div>
+  <div id="menu" class="menu" popover aria-label="Your files">
+    <button id="new">new file</button>
+    <button id="open" title="Markdown, text, PDF or EPUB. You can also drop one on the page.">open a file</button><input id="pick" type="file" accept=".md,.markdown,.txt,.pdf,.epub" multiple hidden>
+    <button id="clear">clear this one</button>
+    <label>shelf <select id="shelf"></select></label>
+    <label>read as <select id="kind"><option value="markdown">markdown</option><option value="pdf">pdf</option><option value="epub">book</option></select></label>
+    <div id="files" role="group" aria-label="Your other files"></div>
+  </div>
   <div id="together"><p id="open-to-all">Live: everyone sees what you write</p><span id="count"></span><div id="people"></div><button id="live" hidden>go live</button></div>
   <div id="paper">
     <div id="under" aria-hidden="true"></div>
@@ -31,7 +39,12 @@
   <p id="wait" class="loading">Loading the model</p>
   <button id="where" class="loaded" title="Copy the link"><span id="label">address</span> <span id="address"></span></button>
   <p id="credit">engine by <a href="https://github.com/sati290/the-likely-library">Attila Simon</a></p>
-  <nav aria-label="Controls"><button id="drift" class="loaded">drift</button><button id="clear" class="loaded">clear</button><button id="share" class="loaded">copy link</button><button id="save" class="loaded" aria-label="Save as a Markdown file"><span>save </span>.md</button><button id="pdf" class="loaded" aria-label="Save as a PDF file"><span>save </span>.pdf</button><button id="epub" class="loaded" aria-label="Save as an EPUB book"><span>save </span>.epub</button><button id="about-open">about</button><button id="hide" aria-label="Hide the controls">hide</button></nav>
+  <nav aria-label="Controls"><button id="drift" class="loaded">drift</button><button id="save-as" class="loaded" popovertarget="saves">save</button><button id="about-open">about</button><button id="hide" aria-label="Hide the controls">hide</button></nav>
+  <div id="saves" class="menu" popover aria-label="Save as">
+    <button id="save">markdown .md</button>
+    <button id="pdf">pdf .pdf</button>
+    <button id="epub">book .epub</button>
+  </div>
   <div id="bar"></div>
 </footer>
 <div id="page"></div>
@@ -40,8 +53,8 @@
   <p>This library holds every text there could be, and each one has an address. Write something and its address is at the bottom. A long file is split into pages of about 250 words, each with an address of its own. The likelier the text, the shorter the address.</p>
   <p>Along the top is the path your words take, and at its end the words that could come next. The thicker the line, the likelier the word. Click one to write everything up to it, or a word you've taken to go back there.</p>
   <p>A file can go on a shelf, like Math or Stories. Nothing is added to your text, but all its pages then have addresses near the others on that shelf.</p>
-  <p>Open reads Markdown, text, PDF and EPUB files, on your own device. Dropping one on the page works too. A PDF only has lines, so its paragraphs are a good guess, and pictures are left out.</p>
-  <p>Markdown, pdf and epub show your file as it will look. To link to another page of the library, write [some words](#0ondp8k.5) with that page's address, and click it in the markdown view.</p>
+  <p>Click the file's name to start a new one, open one from your device or go to another. It opens Markdown, text, PDF and EPUB files, also when you drop one on the page. A PDF only has lines, so its paragraphs are a good guess, and pictures are left out.</p>
+  <p>Read shows a file as it's meant to look: a PDF as pages, an EPUB as a book, anything else as Markdown. To link to another page of the library, write [some words](#0ondp8k.5) with that page's address. Click the address to copy the page's link.</p>
   <p>Drift writes by itself, picking by chance among the likelier words. At the end of your text, the right arrow takes the likeliest word. Alt with up or down picks another. Escape hides everything but the text.</p>
   <p id="about-live" hidden>Everyone here can be live together: where the page says so, everyone is in the same river. Each person who goes down a way makes it wider, and ways nobody uses close again over days. Everyone here sees what you write, until you press write alone.</p>
   <p>Your files are kept in this browser only, so save the ones that matter. The model knows the page you're on, not the ones before it.</p>
